@@ -21,7 +21,8 @@ export default function ProjectsMobile() {
         {projects.map((project, i) => (
           <motion.a
             key={project.id}
-            href={project.href ?? "#"}
+            // fall back to the video, then the repo
+            href={project.href ?? project.video ?? project.repo}
             target="_blank"
             rel="noopener noreferrer"
             initial={{ opacity: 0, y: 28 }}
@@ -75,6 +76,8 @@ export default function ProjectsMobile() {
                       repo →
                     </span>
                   )}
+                  {/* tapping the card opens the video */}
+                  {project.video && <span className="text-signal">demo →</span>}
                   {project.href && <span className="text-signal">live →</span>}
                 </div>
               </div>

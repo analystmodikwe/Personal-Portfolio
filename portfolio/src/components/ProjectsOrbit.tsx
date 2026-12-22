@@ -68,7 +68,8 @@ export default function ProjectsOrbit() {
               {active.image && (
                 <motion.a
                   key={active.id}
-                  href={active.href ?? "#"}
+                  // lesedi: with no live site, clicking the image opens the demo
+                  href={active.href ?? active.video ?? active.repo}
                   target="_blank"
                   rel="noopener noreferrer"
                   initial={{ opacity: 0, scale: 0.94 }}
@@ -135,6 +136,14 @@ export default function ProjectsOrbit() {
                 repo →
               </a>
             )}
+
+              {/* demo link, only for projects that have a video */}
+              {active.video && (
+                <a href={active.video} target="_blank" rel="noopener noreferrer" className="text-signal">
+                  demo →
+                </a>
+              )}
+
               {active.href && (
                 <a
                   href={active.href}

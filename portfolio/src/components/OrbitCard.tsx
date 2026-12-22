@@ -35,7 +35,8 @@ export default function OrbitCard({ project, index, total, progress, radius, onF
 
   return (
     <motion.a
-  href={project.href ?? "#"}
+  // fall back to the video, then the repo
+  href={project.href ?? project.video ?? project.repo}
   target="_blank"
   rel="noopener noreferrer"
   style={{ x, y, scale, opacity, filter, zIndex }}
